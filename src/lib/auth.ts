@@ -2,7 +2,7 @@ import { betterAuth } from "better-auth";
 import { mongodbAdapter } from "better-auth/adapters/mongodb";
 import { MongoClient } from "mongodb";
 
-const uri = process.env.MONGODB_URI!;
+const uri = process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/PixelMart";
 const dbName = process.env.MONGODB_DATABASE_NAME || "PixelMart";
 
 const globalForMongo = globalThis as unknown as {
