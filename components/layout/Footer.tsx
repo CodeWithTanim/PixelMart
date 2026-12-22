@@ -9,7 +9,7 @@ import { apiFetch } from "@/lib/api";
 export function Footer() {
   const [settings, setSettings] = useState({
     description:
-      "A curated multi-vendor marketplace for website templates, UI kits, source code, and creative digital assets.",
+      "Everything you need to build faster - templates, UI kits, and source code.",
     email: "support@pixelmart.dev",
     location: "Dhaka, Bangladesh",
     xUrl: "https://x.com",

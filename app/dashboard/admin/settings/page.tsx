@@ -11,7 +11,7 @@ import { toast } from "sonner";
 
 export default function AdminSettingsPage() {
   const [form, setForm] = useState({
-    description: "A curated multi-vendor marketplace for website templates, UI kits, source code, and creative digital assets.",
+    description: "Everything you need to build faster - templates, UI kits, and source code.",
     email: "support@pixelmart.dev",
     creatorEmail: "creators@pixelmart.dev",
     supportHours: "Sun–Thu, 9:00 AM – 6:00 PM (BST)",
