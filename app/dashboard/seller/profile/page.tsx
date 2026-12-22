@@ -45,21 +45,33 @@ export default function SellerProfilePage() {
   };
 
   return (
-    <DashboardShell title="Seller Profile" allowedRoles={["seller", "admin"]} navItems={sellerNavItems}>
-      <Card className="max-w-xl">
-        <CardContent className="p-6">
+    <DashboardShell title="Seller Profile" allowedRoles={["seller"]} navItems={sellerNavItems}>
+      <Card className="max-w-2xl">
+        <CardContent className="p-6 sm:p-8">
           <form onSubmit={handleSave} className="space-y-4">
-            <Input placeholder="Display Name" value={name} onChange={(e) => setName(e.target.value)} required />
-            <Input placeholder="Store Name" value={storeName} onChange={(e) => setStoreName(e.target.value)} />
-            <Input placeholder="Profile Image URL" value={image} onChange={(e) => setImage(e.target.value)} />
-            <textarea
-              rows={3}
-              placeholder="Store Description"
-              value={storeDescription}
-              onChange={(e) => setStoreDescription(e.target.value)}
-              className="w-full rounded-lg border border-slate-200 p-3 text-sm"
-            />
-            <Button type="submit" disabled={saving}>{saving ? "Saving..." : "Save Profile"}</Button>
+            <div>
+              <label className="mb-1.5 block text-sm font-medium text-[#25251F]">Display Name *</label>
+              <Input placeholder="Display Name" value={name} onChange={(e) => setName(e.target.value)} required />
+            </div>
+            <div>
+              <label className="mb-1.5 block text-sm font-medium text-[#25251F]">Store Name</label>
+              <Input placeholder="Store Name" value={storeName} onChange={(e) => setStoreName(e.target.value)} />
+            </div>
+            <div>
+              <label className="mb-1.5 block text-sm font-medium text-[#25251F]">Profile Image URL</label>
+              <Input placeholder="https://..." value={image} onChange={(e) => setImage(e.target.value)} />
+            </div>
+            <div>
+              <label className="mb-1.5 block text-sm font-medium text-[#25251F]">Store Description</label>
+              <textarea
+                rows={4}
+                placeholder="Describe your digital store..."
+                value={storeDescription}
+                onChange={(e) => setStoreDescription(e.target.value)}
+                className="w-full rounded-xl border border-[#D8D0C2] bg-white p-3 text-base text-[#25251F] focus:outline-none focus:ring-2 focus:ring-[#515A38]"
+              />
+            </div>
+            <Button type="submit" size="lg" disabled={saving}>{saving ? "Saving..." : "Save Profile"}</Button>
           </form>
         </CardContent>
       </Card>

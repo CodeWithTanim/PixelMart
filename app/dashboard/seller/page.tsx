@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { LayoutDashboard, Package, PlusCircle, TrendingUp, DollarSign, Star, User } from "lucide-react";
+import { LayoutDashboard, Package, PlusCircle, TrendingUp, DollarSign, Star, User, Tag } from "lucide-react";
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid } from "recharts";
 import { DashboardShell } from "@/components/dashboard/DashboardShell";
 import { apiFetch } from "@/lib/api";
@@ -14,6 +14,7 @@ export const sellerNavItems = [
   { href: "/dashboard/seller/products/add", label: "Add Product", icon: <PlusCircle className="h-4 w-4" /> },
   { href: "/dashboard/seller/sales", label: "Sales", icon: <TrendingUp className="h-4 w-4" /> },
   { href: "/dashboard/seller/earnings", label: "Earnings", icon: <DollarSign className="h-4 w-4" /> },
+  { href: "/dashboard/seller/coupons", label: "Coupons", icon: <Tag className="h-4 w-4" /> },
   { href: "/dashboard/seller/reviews", label: "Reviews", icon: <Star className="h-4 w-4" /> },
   { href: "/dashboard/seller/profile", label: "Profile", icon: <User className="h-4 w-4" /> },
 ];
@@ -28,7 +29,7 @@ export default function SellerDashboardPage() {
   }, []);
 
   return (
-    <DashboardShell title="Seller Dashboard" allowedRoles={["seller", "admin"]} navItems={sellerNavItems}>
+    <DashboardShell title="Seller Dashboard" allowedRoles={["seller"]} navItems={sellerNavItems}>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {[
           { label: "Total Products", value: stats?.products?.total ?? 0 },
@@ -38,10 +39,10 @@ export default function SellerDashboardPage() {
         ].map((c) => (
           <Card key={c.label}>
             <CardHeader className="pb-2">
-              <CardTitle className="text-xs font-medium uppercase text-slate-500">{c.label}</CardTitle>
+              <CardTitle className="text-xs font-medium uppercase text-[#55554F]">{c.label}</CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-2xl font-extrabold text-slate-900">{c.value}</p>
+              <p className="text-2xl font-extrabold text-[#25251F]">{c.value}</p>
             </CardContent>
           </Card>
         ))}
@@ -59,7 +60,7 @@ export default function SellerDashboardPage() {
                 <XAxis dataKey="month" fontSize={12} />
                 <YAxis fontSize={12} />
                 <Tooltip />
-                <Bar dataKey="earnings" fill="#4f46e5" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="earnings" fill="#515A38" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           ) : (

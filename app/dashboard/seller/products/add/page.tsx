@@ -9,6 +9,7 @@ import { Category } from "@/types";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { ImageUploadInput } from "@/components/ui/image-upload";
 import { toast } from "sonner";
 
 export default function AddProductPage() {
@@ -22,6 +23,7 @@ export default function AddProductPage() {
     shortDescription: "",
     fullDescription: "",
     thumbnail: "",
+    previewImages: "",
     fileStorageKey: "",
     price: "",
     discountPrice: "",
@@ -46,6 +48,7 @@ export default function AddProductPage() {
         method: "POST",
         body: JSON.stringify({
           ...form,
+          previewImages: form.previewImages.split(",").map((s) => s.trim()).filter(Boolean),
           price: Number(form.price),
           discountPrice: form.discountPrice ? Number(form.discountPrice) : null,
         }),
@@ -60,7 +63,7 @@ export default function AddProductPage() {
   };
 
   return (
-    <DashboardShell title="Add Digital Product" allowedRoles={["seller", "admin"]} navItems={sellerNavItems}>
+    <DashboardShell title="Add Digital Product" allowedRoles={["seller"]} navItems={sellerNavItems}>
       <Card className="max-w-2xl">
         <CardContent className="p-6">
           <form onSubmit={handleSubmit} className="space-y-4">
@@ -73,7 +76,7 @@ export default function AddProductPage() {
             <select
               value={form.category}
               onChange={(e) => setForm({ ...form, category: e.target.value })}
-              className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm"
+              className="h-10 w-full rounded-lg border border-[#D8D0C2] bg-white px-3 text-sm"
             >
               {categories.map((c) => (
                 <option key={c._id} value={c.name}>{c.name}</option>
@@ -90,18 +93,64 @@ export default function AddProductPage() {
               placeholder="Full Description *"
               value={form.fullDescription}
               onChange={(e) => setForm({ ...form, fullDescription: e.target.value })}
-              className="w-full rounded-lg border border-slate-200 p-3 text-sm"
+              className="w-full rounded-lg border border-[#D8D0C2] p-3 text-sm"
               required
             />
-            <Input
-              type="url"
-              placeholder="Thumbnail Image URL *"
+            <ImageUploadInput
               value={form.thumbnail}
-              onChange={(e) => setForm({ ...form, thumbnail: e.target.value })}
+              onChange={(url) => setForm({ ...form, thumbnail: url })}
+              placeholder="Thumbnail Image URL *"
               required
             />
+            <ImageUploadInput
+              value={form.previewImages}
+              onChange={(url) =>
+                setForm((f) => ({
+                  ...f,
+                  previewImages: f.previewImages && url && !f.previewImages.includes(url) && !url.includes(",")
+                    ? `${f.previewImages}, ${url}`
+                    : url,
+                }))
+              }
+              placeholder="Preview Image URLs (comma separated, optional)"
+            />
+            <div className="rounded-xl border border-[#D8D0C2] bg-[#F4F0E8] p-4 space-y-2.5">
+              <label className="block text-sm font-medium text-[#25251F]">
+                Digital Product File (.zip, .fig, .pdf, .svg, .pptx)
+              </label>
+              <div className="flex flex-wrap items-center gap-3">
+                <label className="inline-flex min-h-[40px] cursor-pointer items-center justify-center rounded-xl bg-[#515A38] px-4 text-sm font-semibold text-white hover:bg-[#3F472B]">
+                  <span>Choose File</span>
+                  <input
+                    type="file"
+                    accept=".zip,.fig,.pdf,.svg,.pptx,.rar,.psd,.ai"
+                    onChange={(e) => {
+                      const file = e.target.files?.[0];
+                      if (!file) return;
+                      if (file.size > 50 * 1024 * 1024) {
+                        toast.error("File size must be under 50 MB.");
+                        return;
+                      }
+                      const ext = file.name.split(".").pop()?.toUpperCase() || "ZIP";
+                      const sizeMb = `${(file.size / (1024 * 1024)).toFixed(2)} MB`;
+                      setForm((f) => ({
+                        ...f,
+                        fileStorageKey: `${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`,
+                        fileType: ext,
+                        fileSize: sizeMb,
+                      }));
+                      toast.success(`Selected "${file.name}" (${sizeMb})`);
+                    }}
+                    className="hidden"
+                  />
+                </label>
+                <span className="text-sm text-[#55554F]">
+                  {form.fileStorageKey ? form.fileStorageKey : "No file chosen"}
+                </span>
+              </div>
+            </div>
             <Input
-              placeholder="Private Digital File Key (e.g., my-template-v1.zip) *"
+              placeholder="Private Digital File Key (auto-filled on upload) *"
               value={form.fileStorageKey}
               onChange={(e) => setForm({ ...form, fileStorageKey: e.target.value })}
               required

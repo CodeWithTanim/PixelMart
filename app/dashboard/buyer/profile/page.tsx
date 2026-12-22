@@ -47,7 +47,7 @@ export default function BuyerProfilePage() {
   };
 
   return (
-    <DashboardShell title="My Profile" allowedRoles={["buyer", "seller", "admin"]} navItems={buyerNavItems}>
+    <DashboardShell title="My Profile" allowedRoles={["buyer"]} navItems={buyerNavItems}>
       <Card className="max-w-xl">
         <CardContent className="p-6">
           <form onSubmit={handleSave} className="space-y-4">
@@ -73,7 +73,7 @@ export default function BuyerProfilePage() {
                 rows={3}
                 value={bio}
                 onChange={(e) => setBio(e.target.value)}
-                className="w-full rounded-lg border border-slate-200 p-3 text-sm"
+                className="w-full rounded-lg border border-[#D8D0C2] p-3 text-sm"
               />
             </div>
             <Button type="submit" disabled={saving}>{saving ? "Saving..." : "Save Changes"}</Button>
