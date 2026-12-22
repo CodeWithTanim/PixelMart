@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { DashboardShell } from "@/components/dashboard/DashboardShell";
+import { ChangePasswordCard } from "@/components/dashboard/ChangePasswordCard";
 import { sellerNavItems } from "../page";
 import { apiFetch } from "@/lib/api";
 import { Card, CardContent } from "@/components/ui/card";
@@ -75,6 +76,9 @@ export default function SellerProfilePage() {
           </form>
         </CardContent>
       </Card>
+      <div className="mt-6">
+        <ChangePasswordCard />
+      </div>
     </DashboardShell>
   );
 }
