@@ -43,7 +43,7 @@ function ExploreContent() {
     if (minRating) params.set("minRating", minRating);
     if (sort) params.set("sort", sort);
     params.set("page", String(page));
-    params.set("limit", "9");
+    params.set("limit", "15");
 
     setLoading(true);
     apiFetch<{ data: Product[]; pagination: typeof pagination }>(`/api/products?${params.toString()}`)
@@ -80,8 +80,8 @@ function ExploreContent() {
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div>
-          <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">Explore Products</h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <h1 className="text-3xl font-extrabold tracking-tight text-[#25251F]">Explore Products</h1>
+          <p className="mt-1 text-sm text-[#55554F]">
             Showing {products.length} of {pagination.totalCount} approved digital assets
           </p>
         </div>
@@ -104,11 +104,11 @@ function ExploreContent() {
       </div>
 
       {/* Filters & Sorting Bar */}
-      <div className="mb-8 grid grid-cols-1 gap-3 rounded-2xl border border-slate-200 bg-white p-4 sm:grid-cols-2 lg:grid-cols-6">
+      <div className="mb-8 grid grid-cols-1 gap-3 rounded-2xl border border-[#D8D0C2] bg-white p-4 sm:grid-cols-2 lg:grid-cols-6">
         <select
           value={category}
           onChange={(e) => { setCategory(e.target.value); setPage(1); }}
-          className="h-10 rounded-lg border border-slate-200 bg-white px-3 text-sm"
+          className="h-10 rounded-lg border border-[#D8D0C2] bg-white px-3 text-sm"
         >
           <option value="all">All Categories</option>
           {categories.map((c) => (
@@ -119,7 +119,7 @@ function ExploreContent() {
         <select
           value={fileType}
           onChange={(e) => { setFileType(e.target.value); setPage(1); }}
-          className="h-10 rounded-lg border border-slate-200 bg-white px-3 text-sm"
+          className="h-10 rounded-lg border border-[#D8D0C2] bg-white px-3 text-sm"
         >
           <option value="all">All File Types</option>
           <option value="ZIP">ZIP</option>
@@ -146,7 +146,7 @@ function ExploreContent() {
         <select
           value={minRating}
           onChange={(e) => { setMinRating(e.target.value); setPage(1); }}
-          className="h-10 rounded-lg border border-slate-200 bg-white px-3 text-sm"
+          className="h-10 rounded-lg border border-[#D8D0C2] bg-white px-3 text-sm"
         >
           <option value="">Any Rating</option>
           <option value="4">4+ Stars</option>
@@ -156,7 +156,7 @@ function ExploreContent() {
         <select
           value={sort}
           onChange={(e) => { setSort(e.target.value); setPage(1); }}
-          className="h-10 rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium"
+          className="h-10 rounded-lg border border-[#D8D0C2] bg-white px-3 text-sm font-medium"
         >
           <option value="newest">Recently Added</option>
           <option value="best_selling">Best Selling</option>
@@ -175,8 +175,8 @@ function ExploreContent() {
       ) : products.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-slate-300 bg-white py-16 text-center">
           <SlidersHorizontal className="mx-auto mb-3 h-10 w-10 text-slate-400" />
-          <h3 className="text-lg font-bold text-slate-900">No matching products found</h3>
-          <p className="mt-1 text-sm text-slate-500">Try adjusting your search keywords or clearing filters.</p>
+          <h3 className="text-lg font-bold text-[#25251F]">No matching products found</h3>
+          <p className="mt-1 text-sm text-[#55554F]">Try adjusting your search keywords or clearing filters.</p>
           <Button variant="outline" className="mt-4" onClick={resetFilters}>
             Reset Filters
           </Button>
@@ -221,7 +221,7 @@ function ExploreContent() {
 
 export default function ExplorePage() {
   return (
-    <Suspense fallback={<div className="p-12 text-center text-sm text-slate-500">Loading marketplace...</div>}>
+    <Suspense fallback={<div className="p-12 text-center text-sm text-[#55554F]">Loading marketplace...</div>}>
       <ExploreContent />
     </Suspense>
   );

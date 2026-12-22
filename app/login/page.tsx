@@ -18,6 +18,24 @@ function LoginForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
+  const [googleLoading, setGoogleLoading] = useState(false);
+
+  const handleGoogleLogin = async () => {
+    setGoogleLoading(true);
+    try {
+      const res = await signIn.social({
+        provider: "google",
+        callbackURL: callbackUrl || "/dashboard",
+      });
+      if (res?.error) {
+        toast.error(res.error.message || "Google login failed.");
+        setGoogleLoading(false);
+      }
+    } catch (err: any) {
+      toast.error(err.message || "Google login failed.");
+      setGoogleLoading(false);
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -58,11 +76,11 @@ function LoginForm() {
     <div className="flex min-h-[75vh] items-center justify-center px-4 py-12">
       <Card className="w-full max-w-md">
         <CardHeader className="text-center">
-          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-100 text-indigo-600">
+          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F4F0E8] text-[#515A38]">
             <LogIn className="h-6 w-6" />
           </div>
           <CardTitle className="text-2xl font-extrabold">Sign in to PixelMart</CardTitle>
-          <p className="text-sm text-slate-500">Access your downloads, store, or dashboard</p>
+          <p className="text-sm text-[#55554F]">Access your downloads, store, or dashboard</p>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-4">
@@ -87,14 +105,31 @@ function LoginForm() {
               />
             </div>
 
-            <Button type="submit" className="w-full" size="lg" disabled={loading}>
+            <Button type="submit" className="w-full" size="lg" disabled={loading || googleLoading}>
               {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : "Sign In"}
             </Button>
           </form>
 
-          <p className="mt-6 text-center text-sm text-slate-500">
+          <div className="my-5 flex items-center gap-3">
+            <div className="h-px flex-1 bg-slate-200" />
+            <span className="text-xs font-medium uppercase text-slate-400">or</span>
+            <div className="h-px flex-1 bg-slate-200" />
+          </div>
+
+          <Button
+            type="button"
+            variant="outline"
+            className="w-full"
+            size="lg"
+            onClick={handleGoogleLogin}
+            disabled={loading || googleLoading}
+          >
+            {googleLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : "Continue with Google"}
+          </Button>
+
+          <p className="mt-6 text-center text-sm text-[#55554F]">
             Don&apos;t have an account?{" "}
-            <Link href="/register" className="font-semibold text-indigo-600 hover:underline">
+            <Link href="/register" className="font-semibold text-[#515A38] hover:underline">
               Create one
             </Link>
           </p>
@@ -106,7 +141,7 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <Suspense fallback={<div className="p-12 text-center text-sm text-slate-500">Loading...</div>}>
+    <Suspense fallback={<div className="p-12 text-center text-sm text-[#55554F]">Loading...</div>}>
       <LoginForm />
     </Suspense>
   );
