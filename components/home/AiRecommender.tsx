@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Sparkles, Loader2, Send } from "lucide-react";
+import { Compass, Loader2, Send } from "lucide-react";
 import { apiFetch } from "@/lib/api";
 import { Product } from "@/types";
 import { ProductCard } from "@/components/products/ProductCard";
@@ -41,37 +41,41 @@ export function AiRecommender() {
   };
 
   return (
-    <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-      <div className="rounded-3xl border border-indigo-100 bg-gradient-to-br from-indigo-50/80 via-white to-violet-50/80 p-6 sm:p-10 shadow-sm">
+    <section aria-labelledby="ai-recommender-heading" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <div className="rounded-3xl border border-[#D8D0C2] bg-white p-6 sm:p-12">
         <div className="mx-auto max-w-2xl text-center">
-          <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-indigo-100 px-3 py-1 text-xs font-semibold text-indigo-700">
-            <Sparkles className="h-3.5 w-3.5" />
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#D8D0C2] bg-[#F4F0E8] px-4 py-1.5 text-sm font-semibold text-[#515A38]">
+            <Compass className="h-4 w-4" aria-hidden="true" />
             AI-Powered Discovery
           </div>
-          <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+          <h2 id="ai-recommender-heading" className="text-2xl font-extrabold tracking-tight text-[#25251F] sm:text-3xl">
             Ask PixelMart AI to Find Your Asset
           </h2>
-          <p className="mt-2 text-sm text-slate-600">
-            Describe your project (e.g., &ldquo;Next.js SaaS dashboard template&rdquo; or &ldquo;3D icons for fintech&rdquo;)
+          <p className="mt-3 text-base leading-relaxed text-[#55554F]">
+            Describe what you are building (for example, &ldquo;Next.js SaaS dashboard template&rdquo; or &ldquo;3D icons for fintech&rdquo;) and get tailored recommendations.
           </p>
 
           <form onSubmit={handleRecommend} className="mt-6 flex flex-col gap-3 sm:flex-row">
+            <label htmlFor="ai-query-input" className="sr-only">
+              Describe the digital product you need
+            </label>
             <Input
+              id="ai-query-input"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="What are you building today?"
-              className="h-12 flex-1 bg-white"
+              className="h-12 flex-1 border-[#D8D0C2] bg-[#F4F0E8] text-base text-[#25251F] placeholder:text-[#55554F]"
             />
             <Button type="submit" size="lg" disabled={loading}>
               {loading ? (
                 <>
-                  <Loader2 className="h-4 w-4 animate-spin" />
+                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
                   Thinking...
                 </>
               ) : (
                 <>
-                  <Send className="h-4 w-4" />
-                  Recommend
+                  <Send className="h-4 w-4" aria-hidden="true" />
+                  Get Recommendations
                 </>
               )}
             </Button>
@@ -79,8 +83,8 @@ export function AiRecommender() {
         </div>
 
         {summary && (
-          <div className="mt-8">
-            <p className="mb-6 rounded-xl bg-white/90 p-4 text-center text-sm font-medium text-slate-700 border border-indigo-100">
+          <div className="mt-10" aria-live="polite">
+            <p className="mb-8 rounded-2xl border border-[#D8D0C2] bg-[#F4F0E8] p-4 text-center text-base font-medium text-[#25251F]">
               {summary}
             </p>
             {results.length > 0 && (
