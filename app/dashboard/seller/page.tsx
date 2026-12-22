@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { LayoutDashboard, Package, PlusCircle, TrendingUp, DollarSign, Star, User, Tag } from "lucide-react";
-import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid } from "recharts";
+import { ResponsiveContainer, BarChart, Bar, AreaChart, Area, PieChart, Pie, Cell, Legend, XAxis, YAxis, Tooltip, CartesianGrid } from "recharts";
 import { DashboardShell } from "@/components/dashboard/DashboardShell";
 import { apiFetch } from "@/lib/api";
 import { formatPrice } from "@/lib/utils";
@@ -48,28 +48,89 @@ export default function SellerDashboardPage() {
         ))}
       </div>
 
-      <Card className="mt-6">
-        <CardHeader>
-          <CardTitle>Monthly Earnings</CardTitle>
-        </CardHeader>
-        <CardContent className="h-72">
-          {stats?.monthlySales?.length ? (
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={stats.monthlySales}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                <XAxis dataKey="month" fontSize={12} />
-                <YAxis fontSize={12} />
-                <Tooltip />
-                <Bar dataKey="earnings" fill="#515A38" radius={[6, 6, 0, 0]} />
-              </BarChart>
-            </ResponsiveContainer>
-          ) : (
-            <div className="flex h-full items-center justify-center text-sm text-slate-400">
-              No sales data yet.
-            </div>
-          )}
-        </CardContent>
-      </Card>
+      <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <Card>
+          <CardHeader>
+            <CardTitle>Monthly Earnings</CardTitle>
+          </CardHeader>
+          <CardContent className="h-72">
+            {stats?.monthlySales?.length ? (
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={stats.monthlySales}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                  <XAxis dataKey="month" fontSize={12} />
+                  <YAxis fontSize={12} />
+                  <Tooltip />
+                  <Bar dataKey="earnings" fill="#515A38" radius={[6, 6, 0, 0]} />
+                </BarChart>
+              </ResponsiveContainer>
+            ) : (
+              <div className="flex h-full items-center justify-center text-sm text-slate-400">
+                No sales data yet.
+              </div>
+            )}
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Monthly Sales Volume</CardTitle>
+          </CardHeader>
+          <CardContent className="h-72">
+            {stats?.monthlySales?.length ? (
+              <ResponsiveContainer width="100%" height="100%">
+                <AreaChart data={stats.monthlySales}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                  <XAxis dataKey="month" fontSize={12} />
+                  <YAxis fontSize={12} allowDecimals={false} />
+                  <Tooltip />
+                  <Area type="monotone" dataKey="sales" stroke="#536236" fill="#A3B87A" fillOpacity={0.35} strokeWidth={2} />
+                </AreaChart>
+              </ResponsiveContainer>
+            ) : (
+              <div className="flex h-full items-center justify-center text-sm text-slate-400">
+                No sales volume yet.
+              </div>
+            )}
+          </CardContent>
+        </Card>
+
+        <Card className="lg:col-span-2">
+          <CardHeader>
+            <CardTitle>Product Status Overview</CardTitle>
+          </CardHeader>
+          <CardContent className="h-72">
+            {stats?.totalProducts ? (
+              <ResponsiveContainer width="100%" height="100%">
+                <PieChart>
+                  <Pie
+                    data={[
+                      { name: "Approved", value: stats.approvedProducts || 0 },
+                      { name: "Pending / Archived", value: Math.max(0, (stats.totalProducts || 0) - (stats.approvedProducts || 0)) },
+                    ]}
+                    dataKey="value"
+                    nameKey="name"
+                    cx="50%"
+                    cy="50%"
+                    innerRadius={55}
+                    outerRadius={90}
+                    paddingAngle={4}
+                  >
+                    <Cell fill="#536236" />
+                    <Cell fill="#D8D0C2" />
+                  </Pie>
+                  <Tooltip />
+                  <Legend />
+                </PieChart>
+              </ResponsiveContainer>
+            ) : (
+              <div className="flex h-full items-center justify-center text-sm text-slate-400">
+                No products yet.
+              </div>
+            )}
+          </CardContent>
+        </Card>
+      </div>
     </DashboardShell>
   );
 }
